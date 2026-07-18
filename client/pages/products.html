@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - NextGen Commerce</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .shop-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .filter-sidebar {
+      padding-right: 20px;
+    }
+
+    .filter-group {
+      margin-bottom: 25px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    
+    .filter-title {
+      font-weight: 600;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .filter-list li {
+      margin-bottom: 10px;
+    }
+
+    .filter-list label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+
+    .filter-list label:hover {
+      color: var(--primary-color);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    /* Reuse product card styles from index.html (already in main.css basically, but added locally here) */
+    .product-card {
+      position: relative;
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-img-wrapper {
+      position: relative;
+      height: 250px;
+      overflow: hidden;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-img-wrapper img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img-wrapper img {
+      transform: scale(1.1);
+    }
+    .product-actions {
+      position: absolute;
+      bottom: -50px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      transition: bottom 0.3s ease;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(5px);
+      padding: 10px 0;
+    }
+    [data-theme="dark"] .product-actions { background: rgba(30, 41, 59, 0.8); }
+    .product-card:hover .product-actions { bottom: 0; }
+    .action-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    .action-btn:hover { background: var(--primary-dark); transform: scale(1.1); }
+    .product-info { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .product-category { font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+    .product-title { font-size: 1.2rem; font-weight: 600; margin: 5px 0 10px; flex: 1; }
+    .product-price-row { display: flex; justify-content: space-between; align-items: center; }
+    .product-price { font-size: 1.25rem; font-weight: 700; color: var(--primary-color); }
+    .rating { color: var(--warning); font-size: 0.9rem; }
+
+    @media (max-width: 768px) {
+      .shop-layout {
+        grid-template-columns: 1fr;
+      }
+      .filter-sidebar {
+        padding-right: 0;
+        margin-bottom: 30px;
+      }
+    }
+    
+    .floating-cart {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.5);
+      cursor: pointer;
+      z-index: 99;
+      transition: transform 0.3s ease;
+    }
+    .floating-cart:hover {
+      transform: scale(1.1);
+    }
+    .cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: var(--danger);
+      color: white;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">NextGen</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html" style="color: var(--primary-color);">Products</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li id="auth-links"></li>
+        <li>
+          <button id="theme-toggle" class="btn btn-secondary" style="padding: 8px 12px;">
+            <i class="fas fa-moon"></i>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container animate-fade-in">
+    <div class="flex justify-between items-center mt-2 mb-2">
+      <h2>All Products</h2>
+      <div class="flex" style="gap: 15px;">
+        <input type="text" id="search-input" class="form-control" placeholder="Search products..." style="width: 250px;">
+        <select id="sort-select" class="form-control" style="width: 200px;">
+          <option value="">Sort By</option>
+          <option value="lowest">Price: Low to High</option>
+          <option value="highest">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="shop-layout">
+      <!-- Sidebar Filters -->
+      <aside class="filter-sidebar">
+        <div class="glass-card">
+          <div class="filter-group">
+            <h4 class="filter-title">Categories</h4>
+            <ul class="filter-list" id="category-filter">
+              <li><label><input type="radio" name="category" value="" checked> All</label></li>
+              <li><label><input type="radio" name="category" value="Electronics"> Electronics</label></li>
+              <li><label><input type="radio" name="category" value="Fashion"> Fashion</label></li>
+              <li><label><input type="radio" name="category" value="Accessories"> Accessories</label></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Products Grid -->
+      <main>
+        <div id="products-grid" class="product-grid">
+          <!-- Skeletons -->
+          <div class="glass-card product-card skeleton" style="height: 400px;"></div>
+          <div class="glass-card product-card skeleton" style="height: 400px;"></div>
+          <div class="glass-card product-card skeleton" style="height: 400px;"></div>
+          <div class="glass-card product-card skeleton" style="height: 400px;"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <a href="cart.html" class="floating-cart animate-zoom-in">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="cart-badge" id="cart-badge">0</span>
+  </a>
+
+  <!-- Footer -->
+  <footer style="margin-top: 40px;">
+    <div class="container text-center">
+      <p style="color: var(--text-secondary);">&copy; 2023 NextGen Commerce. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/products.js"></script>
+</body>
+</html>

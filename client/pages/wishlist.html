@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist - NextGen Commerce</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">NextGen</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="wishlist.html" style="color: var(--primary-color);">Wishlist</a></li>
+        <li id="auth-links"></li>
+        <li>
+          <button id="theme-toggle" class="btn btn-secondary" style="padding: 8px 12px;">
+            <i class="fas fa-moon"></i>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container animate-fade-in" style="min-height: 70vh;">
+    <h2 class="mt-2 section-title" style="text-align: left; margin-bottom: 30px;">My Wishlist</h2>
+    
+    <div id="wishlist-grid" class="product-grid">
+      <!-- Skeletons -->
+      <div class="glass-card product-card skeleton" style="height: 350px;"></div>
+      <div class="glass-card product-card skeleton" style="height: 350px;"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center">
+      <p style="color: var(--text-secondary);">&copy; 2023 NextGen Commerce. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/wishlist.js"></script>
+</body>
+</html>

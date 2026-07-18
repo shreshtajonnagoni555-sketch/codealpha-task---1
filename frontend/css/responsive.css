@@ -1,0 +1,43 @@
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* Mobile menu needed */
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .glass-card {
+    padding: 15px;
+  }
+  
+  .hero-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .product-details-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  
+  .logo {
+    font-size: 20px;
+  }
+}

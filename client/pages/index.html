@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NextGen Commerce | Premium Electronics & Fashion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .hero-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 80vh;
+      padding: 40px 0;
+    }
+    
+    .hero-content {
+      flex: 1;
+      padding-right: 40px;
+    }
+    
+    .hero-content h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .hero-content p {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+    }
+    
+    .hero-image {
+      flex: 1;
+      text-align: right;
+    }
+    
+    .hero-image img {
+      max-width: 100%;
+      filter: drop-shadow(0 20px 30px rgba(0,0,0,0.15));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      text-align: center;
+      margin: 60px 0 40px;
+      font-weight: 700;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      position: relative;
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .product-img-wrapper {
+      position: relative;
+      height: 250px;
+      overflow: hidden;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-img-wrapper img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-img-wrapper img {
+      transform: scale(1.1);
+    }
+
+    .product-actions {
+      position: absolute;
+      bottom: -50px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      transition: bottom 0.3s ease;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(5px);
+      padding: 10px 0;
+    }
+    
+    [data-theme="dark"] .product-actions {
+       background: rgba(30, 41, 59, 0.8);
+    }
+
+    .product-card:hover .product-actions {
+      bottom: 0;
+    }
+
+    .action-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    
+    .action-btn:hover {
+      background: var(--primary-dark);
+      transform: scale(1.1);
+    }
+
+    .product-info {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-category {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .product-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 5px 0 10px;
+      flex: 1;
+    }
+
+    .product-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .rating {
+      color: var(--warning);
+      font-size: 0.9rem;
+    }
+
+    /* Floating Cart */
+    .floating-cart {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.5);
+      cursor: pointer;
+      z-index: 99;
+      transition: transform 0.3s ease;
+    }
+    .floating-cart:hover {
+      transform: scale(1.1);
+    }
+    .cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: var(--danger);
+      color: white;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">NextGen</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li id="auth-links"></li>
+        <li>
+          <button id="theme-toggle" class="btn btn-secondary" style="padding: 8px 12px;">
+            <i class="fas fa-moon"></i>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero-banner animate-fade-in">
+      <div class="hero-content">
+        <h1>Discover the Future of Tech</h1>
+        <p>Experience premium electronics and cutting-edge fashion with our exclusive curated collection. Enjoy next-level performance and design.</p>
+        <a href="products.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 15px 30px;">Shop Now <i class="fas fa-arrow-right" style="margin-left: 10px;"></i></a>
+      </div>
+      <div class="hero-image">
+        <!-- Placeholder for hero, replacing with a generic tech icon if no image -->
+        <div style="font-size: 15rem; color: var(--primary-color); opacity: 0.8; text-align: center;">
+          <i class="fas fa-vr-cardboard"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="mt-2">
+      <h2 class="section-title">Best Sellers</h2>
+      <div id="latest-products" class="product-grid">
+        <!-- Skeletons will be replaced by JS -->
+        <div class="glass-card product-card skeleton" style="height: 400px;"></div>
+        <div class="glass-card product-card skeleton" style="height: 400px;"></div>
+        <div class="glass-card product-card skeleton" style="height: 400px;"></div>
+        <div class="glass-card product-card skeleton" style="height: 400px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <a href="cart.html" class="floating-cart animate-zoom-in">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="cart-badge" id="cart-badge">0</span>
+  </a>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <a href="index.html" class="logo" style="font-size: 20px;">NextGen Commerce</a>
+          <p class="mt-2" style="color: var(--text-secondary);">Your one-stop destination for premium products and exceptional service.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="mt-2" style="color: var(--text-secondary); line-height: 2;">
+            <li><a href="products.html">Products</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="profile.html">My Account</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Newsletter</h4>
+          <p class="mt-2" style="color: var(--text-secondary);">Subscribe to get special offers and updates.</p>
+          <div class="flex mt-2">
+            <input type="email" class="form-control" placeholder="Email Address" style="border-radius: 8px 0 0 8px;">
+            <button class="btn btn-primary" style="border-radius: 0 8px 8px 0;">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2023 NextGen Commerce. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

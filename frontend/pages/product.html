@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - NextGen Commerce</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .product-details-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      margin-top: 40px;
+    }
+
+    .product-gallery {
+      position: sticky;
+      top: 100px;
+    }
+
+    .main-image {
+      width: 100%;
+      height: 500px;
+      object-fit: contain;
+      background: var(--surface-light);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .image-thumbnails {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .thumbnail {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    .thumbnail:hover, .thumbnail.active {
+      border-color: var(--primary-color);
+    }
+
+    .product-info-panel h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .brand-category {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .price-block {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .current-price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary-color);
+    }
+
+    .stock-status {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .in-stock { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+    .out-stock { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+
+    .description {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+    }
+
+    .action-panel {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .qty-selector {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 40px;
+      height: 50px;
+      background: var(--surface-light);
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+    }
+
+    .qty-btn:hover { background: var(--background-light); }
+
+    .qty-input {
+      width: 60px;
+      height: 50px;
+      text-align: center;
+      border: none;
+      border-left: 1px solid var(--glass-border);
+      border-right: 1px solid var(--glass-border);
+      background: var(--surface-light);
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .add-cart-btn {
+      flex: 1;
+      height: 50px;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">NextGen</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li id="auth-links"></li>
+        <li>
+          <button id="theme-toggle" class="btn btn-secondary" style="padding: 8px 12px;">
+            <i class="fas fa-moon"></i>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container animate-fade-in" style="margin-bottom: 60px;">
+    <a href="products.html" class="btn btn-secondary mt-2 mb-2"><i class="fas fa-arrow-left"></i> Back to Products</a>
+    
+    <div class="product-details-container glass-card" id="product-details-content">
+      <!-- Loading Skeleton -->
+      <div class="skeleton" style="height: 500px;"></div>
+      <div>
+        <div class="skeleton mb-2" style="height: 50px; width: 80%;"></div>
+        <div class="skeleton mb-2" style="height: 20px; width: 40%;"></div>
+        <div class="skeleton mb-2" style="height: 80px; width: 100%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center">
+      <p style="color: var(--text-secondary);">&copy; 2023 NextGen Commerce. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/products.js"></script>
+</body>
+</html>
